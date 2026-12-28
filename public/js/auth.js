@@ -3,7 +3,6 @@
   const masuk = document.getElementById('masuk');
   const { data: { session } } = await db.auth.getSession();
 
-  // Halaman depan
   if (masuk) {
     if (session) return location.replace('dashboard.html');
     masuk.onclick = async () => {
@@ -16,7 +15,6 @@
     return;
   }
 
-  // Halaman dashboard
   if (!session) {
     const gagal = new URLSearchParams(location.search).get('error_description');
     if (gagal) pesan.textContent = 'Gagal login: ' + gagal;
@@ -30,7 +28,7 @@
   };
 
   const profil = await db.from('profiles').select('full_name, role').single();
-  const kategori = await db.from('categories').select('name').order('id');
+  const kategori = await db.from('categories').select('id, name').order('id');
   if (profil.error || kategori.error) {
     pesan.textContent = 'Gagal memuat data: ' + (profil.error || kategori.error).message;
     return;
@@ -38,9 +36,16 @@
 
   document.getElementById('nama').textContent =
     'Halo, ' + (profil.data.full_name || 'Sejawat') + ' (' + profil.data.role + ')';
-  for (const k of kategori.data) {
+
+  const tambah = (teks, alamat) => {
     const li = document.createElement('li');
-    li.textContent = k.name;
+    const a = document.createElement('a');
+    a.textContent = teks;
+    a.href = alamat;
+    a.style.cssText = 'display:block;color:#f3ecdc;text-decoration:none';
+    li.append(a);
     document.getElementById('kategori').append(li);
-  }
+  };
+  for (const k of kategori.data) tambah(k.name + ' ›', 'quiz.html?kategori=' + k.id);
+  if (profil.data.role === 'admin') tambah('⚙ Kelola soal', 'admin.html');
 })();
