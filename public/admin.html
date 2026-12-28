@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - APT BROJOL QUIZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    input, select, textarea { width: 100%; padding: 12px; margin: 4px 0 14px; background: #14110a; color: #f3ecdc; border: 1px solid #4a3a16; border-radius: 6px; font: 16px Figtree, sans-serif; }
+    button { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kelola soal</h1>
+    <form id="form">
+      <label>Kategori <select id="kategori"></select></label>
+      <label>Pertanyaan <textarea id="soal" rows="4" required></textarea></label>
+      <label>Pilihan A <input id="a" required></label>
+      <label>Pilihan B <input id="b" required></label>
+      <label>Pilihan C <input id="c" required></label>
+      <label>Pilihan D <input id="d" required></label>
+      <label>Pilihan E (boleh kosong) <input id="e"></label>
+      <label>Jawaban benar
+        <select id="benar">
+          <option value="1">A</option><option value="2">B</option><option value="3">C</option>
+          <option value="4">D</option><option value="5">E</option>
+        </select>
+      </label>
+      <label>Pembahasan <textarea id="bahas" rows="4" required></textarea></label>
+      <button id="simpan">Simpan soal</button>
+      <button type="button" id="batal">Kosongkan formulir</button>
+    </form>
+    <p id="pesan" role="alert"></p>
+    <p id="jumlah"></p>
+    <ul id="daftar"></ul>
+    <a href="dashboard.html" style="color:#f5dc8c">Kembali ke dashboard</a>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
