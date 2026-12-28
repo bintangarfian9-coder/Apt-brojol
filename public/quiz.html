@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuis - APT BROJOL QUIZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    fieldset { border: 0; border-bottom: 1px solid #4a3a16; padding: 16px 0; min-width: 0; }
+    label { display: block; padding: 10px 0; }
+    strong { color: #f5dc8c; }
+    #pesan { margin: 16px 0; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="judul">Memuat...</h1>
+    <form id="form">
+      <div id="daftar"></div>
+      <p id="pesan" role="alert"></p>
+      <button id="kirim">Kirim jawaban</button>
+    </form>
+    <p><a href="dashboard.html" style="color:#f5dc8c">Kembali ke dashboard</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
